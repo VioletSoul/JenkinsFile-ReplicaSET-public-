@@ -1,0 +1,75 @@
+<flow-definition plugin="workflow-job@1436.vfa_244484591f_sbt">
+    <actions/>
+    <description>Управление сервисами Kafka через RLM</description>
+    <keepDependencies>false</keepDependencies>
+    <properties>
+        <hudson.model.ParametersDefinitionProperty>
+            <parameterDefinitions>
+                <hudson.model.ChoiceParameterDefinition>
+                    <name>SUBSYSTEM</name>
+                    <description>Выберите функциональную подсистему</description>
+                    <choices>
+                        <string>S1</string>
+                        <string>S2</string>
+                        <string>S3</string>
+                        <string>S4</string>
+                        <string>S5</string>
+                        <string>S6</string>
+                    </choices>
+                </hudson.model.ChoiceParameterDefinition>
+                <hudson.model.ChoiceParameterDefinition>
+                    <name>KAFKA_ACTION</name>
+                    <description>Действие над Kafka (kafka_action)</description>
+                    <choices>
+                        <string>restart</string>
+                        <string>Start</string>
+                        <string>stop</string>
+                        <string>disable</string>
+                        <string>enable</string>
+                    </choices>
+                </hudson.model.ChoiceParameterDefinition>
+                <hudson.model.ChoiceParameterDefinition>
+                    <name>KAFKA_RESTART_SCOPE</name>
+                    <description>Область рестарта Kafka (kafka_restart_scope)</description>
+                    <choices>
+                        <string>zookeeper-kafka</string>
+                        <string>Zookeeper</string>
+                        <string>kafka</string>
+                        <string>crx-ui</string>
+                        <string>schema-registry</string>
+                        <string>crx-ui-schema-registry</string>
+                    </choices>
+                </hudson.model.ChoiceParameterDefinition>
+                <hudson.model.StringParameterDefinition>
+                    <name>ZNO_NUMBER</name>
+                    <description>Номер ЗНО (zno_number)</description>
+                    <trim>false</trim>
+                </hudson.model.StringParameterDefinition>
+            </parameterDefinitions>
+        </hudson.model.ParametersDefinitionProperty>
+        <com.synopsys.arc.jenkins.plugins.ownership.jobs.JobOwnerJobProperty plugin="ownership@0.13.1.1-SNAPSHOT"/>
+    </properties>
+    <definition class="org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition" plugin="workflow-cps@3961.ve48ee2c44a_b_3">
+        <scm class="hudson.plugins.git.GitSCM" plugin="git@5.4.1">
+            <configVersion>2</configVersion>
+            <userRemoteConfigs>
+                <hudson.plugins.git.UserRemoteConfig>
+                    <url>ssh://git@...:7999/...</url>
+                    <credentialsId>devops_cred_ssh</credentialsId>
+                </hudson.plugins.git.UserRemoteConfig>
+            </userRemoteConfigs>
+            <branches>
+                <hudson.plugins.git.BranchSpec>
+                    <name>master</name>
+                </hudson.plugins.git.BranchSpec>
+            </branches>
+            <doGenerateSubmoduleConfigurations>false</doGenerateSubmoduleConfigurations>
+            <submoduleCfg class="empty-list"/>
+            <extensions/>
+        </scm>
+        <scriptPath>ManageKF</scriptPath>
+        <lightweight>true</lightweight>
+    </definition>
+    <triggers/>
+    <disabled>false</disabled>
+</flow-definition>
